@@ -1,0 +1,5 @@
+flowchart LR
+    PV["Rooftop array<br/>(size TBD kW)"] --> HYB["Hybrid inverter<br/>(off-grid-first mode)"]
+    HYB <--> BANK["48 V LiFePO4 bank<br/>(capacity TBD kWh)"]
+    HYB --> LOADS["Home loads"]
+    GRID["Utility grid<br/>(TOU off-peak only)"] --> HYB

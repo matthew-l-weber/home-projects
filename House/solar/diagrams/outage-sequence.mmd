@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Grid
+    participant Inverter
+    participant Subpanel as Critical subpanel
+    participant Main as Main panel (heavy loads)
+    participant Bank as Battery
+    Grid->>Inverter: outage detected
+    activate Inverter
+    Inverter->>Main: disconnect (anti-island)
+    Inverter->>Subpanel: island + carry loads
+    Inverter->>Bank: discharge as needed
+    Note over Subpanel,Bank: fridge, heat blower, lights stay on
+    Grid->>Inverter: grid restored
+    Inverter->>Main: reconnect
+    Inverter->>Bank: recharge from solar
+    deactivate Inverter

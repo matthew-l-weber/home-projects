@@ -1,0 +1,7 @@
+flowchart LR
+    Roof["20.25 kW roof<br/>3 sub-arrays"] -->|DC| HYB["Hybrid inverter<br/>FlexBOSS21-class"]
+    HYB <-->|backed up| CLP["Critical-loads subpanel<br/>120V + furnace fan"]
+    HYB <-->|grid-tied excess| MSP["Main panel<br/>AC · dryer · hot tub · oven<br/>shop · pool pump · outdoor outlet"]
+    MSP <--> MTR["Meter"]
+    MTR <--> GRID["Alliant grid<br/>Rate IO 1-to-1"]
+    HYB <-->|solar-charged| BAT["48V LiFePO4<br/>28.6–42.9 kWh"]

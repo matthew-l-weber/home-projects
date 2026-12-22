@@ -1,0 +1,6 @@
+flowchart LR
+    SUM["May–Sep surplus<br/>~+4,100 kWh banked"] --> BANK["Credit bank<br/>1-to-1 retail kWh"]
+    BANK --> WIN["Oct–Mar deficit<br/>bank drains to ~zero"]
+    WIN --> RST["April reset<br/>leftover expires worthless"]
+    RST --> SUM
+    BANK -. "can't offset" .-> FIX["$15.50/mo fixed fees<br/>~$186/yr floor"]

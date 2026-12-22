@@ -1,0 +1,8 @@
+# Local-only: detailed usage behavior + exact location. Aggregates
+# (monthly kWh, bill totals) stay public; everything here stays home.
+history/daily-*.md
+history/hourly-*.md
+site-plan-local.md
+
+# Bytecode
+__pycache__/

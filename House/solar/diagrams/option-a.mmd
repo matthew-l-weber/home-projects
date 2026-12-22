@@ -1,0 +1,6 @@
+flowchart LR
+    PV["Rooftop array<br/>(size TBD kW)"] --> INV["Grid-tied string inverter"]
+    INV --> MSP["Main service panel"]
+    MSP <--> GRID["Utility grid<br/>(net metering)"]
+    MSP <--> BAT["AC-coupled battery<br/>(modest kWh)"]
+    MSP --> LOADS["Home loads"]

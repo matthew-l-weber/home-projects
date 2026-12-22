@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Roof["20.25 kW DC — 3 sub-arrays"]
+        H["House 10.8 kW<br/>24x450, south 180°"]
+        G["Garage 7.2 kW<br/>16x450, own MPPT<br/>for shaded third"]
+        P["Porch 2.25 kW<br/>5x450 @ ~40° tilt"]
+    end
+    H --> HYB
+    G --> HYB
+    P --> HYB
+    HYB["Hybrid inverter<br/>FlexBOSS21-class, 3 MPPT"] <--> BANK["Battery bay<br/>PROVISIONED — Phase 2<br/>(28.6–42.9 kWh later)"]
+    HYB --> CLP["Critical-loads subpanel<br/>fridge, freezer, lights,<br/>furnace fan, outlets"]
+    HYB <--> MSP["Main panel (grid-only)<br/>AC · dryer · hot tub · oven<br/>shop · pool pump · outdoor outlet"]
+    MSP <--> GRID["Alliant grid<br/>Rate IO 1-to-1 rollover"]
+    GEN["Generator inlet + interlock<br/>portable 5–7.5 kW<br/>(interim backup)"] --> CLP
