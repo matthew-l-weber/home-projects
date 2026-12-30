@@ -76,11 +76,14 @@ flowchart TD
 
 ## Comparison table (fill after sizing)
 
-| Design (see scenarios) | Upfront (turnkey / DIY) | Yr1 save | Payback (turnkey / DIY) | Backup |
-| ---------------------- | ----------------------- | -------- | --------------------- | ------ |
-| B SELECTED Phase 1 (no bank) | $62.2k / $32.6k | $3,812 | 16.3y / 8.6y | Generator interim |
-| B Phase 2 + 14.3 kWh | $72.2k / $42.6k | $3,812 | 18.9y / 11.2y | Overnight + outage |
-| B Phase 2 + 28.6 kWh (~1-day) | $82.2k / $52.6k | $3,812 | 21.6y / 13.8y | +1 cloudy day |
-| B Phase 2 + 43 kWh (~1.5-day) | $92.2k / $62.7k | $3,812 | 24.2y / 16.4y | +1.5 cloudy days |
-| A (PARKED) | — | — | — | — |
-| C (PARKED) | $82.2k / $52.6k | $3,412 | 24.1y / 15.4y | — |
+| Design (see scenarios) | Upfront (turnkey / DIY) | Yr1 save | Payback (turnkey / DIY) | Disc. payback (T / DIY) | Backup |
+| ---------------------- | ----------------------- | -------- | --------------------- | ----------------------- | ------ |
+| B SELECTED Phase 1 (no bank) | $62.2k / $32.6k | $3,812 | 16.3y / 8.6y | >25y / 10.8y | Generator interim |
+| B Phase 2 + 14.3 kWh | $72.2k / $42.6k | $3,812 | 18.9y / 11.2y | >25y / 15.2y | Overnight + outage |
+| B Phase 2 + 28.6 kWh (~1-day) | $82.2k / $52.6k | $3,812 | 21.6y / 13.8y | >25y / 20.5y | +1 cloudy day |
+| B Phase 2 + 43 kWh (~1.5-day) | $92.2k / $62.7k | $3,812 | 24.2y / 16.4y | >25y / >25y | +1.5 cloudy days |
+| A (PARKED) | — | — | — | — | — |
+| C (PARKED) | $82.2k / $52.6k | $3,412 | 24.1y / 15.4y | >25y / 24.9y | — |
+
+Disc. payback = discounted payback at 6%/yr nominal (Alliant 2.25%/yr
+hist. escalation, 3.1%/yr inflation) — see [scenarios](payback-scenarios.md).

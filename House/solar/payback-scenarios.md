@@ -16,20 +16,24 @@ $4,719 bills); baseline reproduces the actual bill exactly.
   (subpanel rewire + porch rack + permits); NO Smart Hours rebate (EG4
   ineligible — FranklinWH-only, $1.5k cap); 3%/yr rate escalation,
   0.5%/yr degradation, 25-yr horizon, no federal credit.
+- Time-adjusted cols (Disc. payback, 25-yr NPV): energy escalates at the
+  Alliant 10-yr historical 2.25%/yr (not the 3% guess), fixed fees at
+  3.1%/yr CPI inflation, savings discounted at 6%/yr nominal. Method and
+  sources below.
 
-## Turnkey ($2.75/W) — simple payback / 25-yr net
+## Turnkey ($2.75/W) — simple vs time-adjusted
 
-| Scenario | Upfront | Yr1 bill | Yr1 save | Payback | 25-yr net |
-| -------- | ------- | -------- | -------- | ------- | --------- |
-| PRE-2027 + IO, no battery | $62,188 | $907 | $3,812 | 16.3y | $74,896 |
-| PRE-2027 + IO + 14.3 kWh (split) | $72,198 | $907 | $3,812 | 18.9y | $64,886 |
-| PRE-2027 + IO + 28.6 kWh (~1-day) | $82,208 | $907 | $3,812 | 21.6y | $54,876 |
-| PRE-2027 + IO + 43 kWh (~1.5-day) | $92,218 | $907 | $3,812 | 24.2y | $44,866 |
-| PRE-2027 + IO whole-home (2nd inv, 43 kWh) | $95,718 | $907 | $3,812 | 25.1y | $41,366 |
-| PRE-2027 + Night Owl + 28.6 kWh (no IO) | $82,208 | $1,307 | $3,412 | 24.1y | $38,389 |
-| PRE-2027 array, ZERO EXPORT + 14.3 kWh | $72,198 | $2,805 | $1,915 | 37.7y | −$6,920 |
-| POST-2027 VOS + 28.6 kWh batt | $82,208 | $1,559 | $3,161 | 26.0y | $27,739 |
-| POST-2027 VOS + Night Owl + 28.6 kWh | $82,208 | $1,180 | $3,540 | 23.2y | $43,119 |
+| Scenario | Upfront | Yr1 bill | Yr1 save | Payback | Disc. payback | 25-yr net | 25-yr NPV |
+| -------- | ------- | -------- | -------- | ------- | ------------- | --------- | --------- |
+| PRE-2027 + IO, no battery | $62,188 | $907 | $3,812 | 16.3y | >25y | $74,896 | −$2,486 |
+| PRE-2027 + IO + 14.3 kWh (split) | $72,198 | $907 | $3,812 | 18.9y | >25y | $64,886 | −$12,496 |
+| PRE-2027 + IO + 28.6 kWh (~1-day) | $82,208 | $907 | $3,812 | 21.6y | >25y | $54,876 | −$22,506 |
+| PRE-2027 + IO + 43 kWh (~1.5-day) | $92,218 | $907 | $3,812 | 24.2y | >25y | $44,866 | −$32,516 |
+| PRE-2027 + IO whole-home (2nd inv, 43 kWh) | $95,718 | $907 | $3,812 | 25.1y | >25y | $41,366 | −$36,016 |
+| PRE-2027 + Night Owl + 28.6 kWh (no IO) | $82,208 | $1,307 | $3,412 | 24.1y | >25y | $38,389 | −$29,442 |
+| PRE-2027 array, ZERO EXPORT + 14.3 kWh | $72,198 | $2,805 | $1,915 | 37.7y | >25y | −$6,920 | −$43,383 |
+| POST-2027 VOS + 28.6 kWh batt | $82,208 | $1,559 | $3,161 | 26.0y | >25y | $27,739 | −$33,924 |
+| POST-2027 VOS + Night Owl + 28.6 kWh | $82,208 | $1,180 | $3,540 | 23.2y | >25y | $43,119 | −$27,400 |
 
 ```mermaid
 xychart-beta
@@ -45,17 +49,53 @@ Source: [diagrams/payback-chart.mmd](diagrams/payback-chart.mmd).
 
 ## DIY ($1.50/W) — same model, cheaper install
 
-| Scenario | Upfront | Payback | 25-yr net |
-| -------- | ------- | ------- | --------- |
-| PRE-2027 + IO, no battery | $32,625 | 8.6y | $104,458 |
-| PRE-2027 + IO + 14.3 kWh (split) | $42,635 | 11.2y | $94,448 |
-| PRE-2027 + IO + 28.6 kWh (~1-day) | $52,645 | 13.8y | $84,438 |
-| PRE-2027 + IO + 43 kWh (~1.5-day) | $62,655 | 16.4y | $74,428 |
-| PRE-2027 + IO whole-home (2nd inv, 43 kWh) | $66,155 | 17.4y | $70,928 |
-| PRE-2027 + Night Owl + 28.6 kWh (no IO) | $52,645 | 15.4y | $67,952 |
-| PRE-2027 array, ZERO EXPORT + 14.3 kWh | $42,635 | 22.3y | $22,642 |
-| POST-2027 VOS + 28.6 kWh batt | $52,645 | 16.7y | $57,301 |
-| POST-2027 VOS + Night Owl + 28.6 kWh | $52,645 | 14.9y | $72,682 |
+| Scenario | Upfront | Payback | Disc. payback | 25-yr net | 25-yr NPV |
+| -------- | ------- | ------- | ------------- | --------- | --------- |
+| PRE-2027 + IO, no battery | $32,625 | 8.6y | 10.8y | $104,458 | $27,076 |
+| PRE-2027 + IO + 14.3 kWh (split) | $42,635 | 11.2y | 15.2y | $94,448 | $17,066 |
+| PRE-2027 + IO + 28.6 kWh (~1-day) | $52,645 | 13.8y | 20.5y | $84,438 | $7,056 |
+| PRE-2027 + IO + 43 kWh (~1.5-day) | $62,655 | 16.4y | >25y | $74,428 | −$2,954 |
+| PRE-2027 + IO whole-home (2nd inv, 43 kWh) | $66,155 | 17.4y | >25y | $70,928 | −$6,454 |
+| PRE-2027 + Night Owl + 28.6 kWh (no IO) | $52,645 | 15.4y | 24.9y | $67,952 | $121 |
+| PRE-2027 array, ZERO EXPORT + 14.3 kWh | $42,635 | 22.3y | >25y | $22,642 | −$13,820 |
+| POST-2027 VOS + 28.6 kWh batt | $52,645 | 16.7y | >25y | $57,301 | −$4,361 |
+| POST-2027 VOS + Night Owl + 28.6 kWh | $52,645 | 14.9y | 23.4y | $72,682 | $2,162 |
+
+## Time-adjusted method (Dec 2026 addition)
+
+Simple payback treats a dollar saved in year 25 like a dollar today. The
+Disc. payback / NPV columns fix that with public history:
+
+**Alliant residential rates, 10-yr history (EIA Form 861, IPL filings):**
+
+| Year | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| ¢/kWh | 14.23 | 14.77 | 15.27 | 15.85 | 16.70 | 16.61 | 16.84 | 17.75 | 17.86 | 17.90 | 17.77 |
+
+- 10-yr CAGR: (17.77/14.23)^0.1 − 1 = **2.25%/yr nominal**.
+  Cross-checked across three EIA-861 mirrors (utilitycents,
+  electricconsumer, ratewatt — all agree to 0.1¢). Iowa statewide EIA
+  avg over the same span ran 11.63¢ → 13.62¢ (1.60%/yr): Alliant runs
+  ~30% above the state average but trends the same way.
+- Sanity check against our own bills: 2026 blended 17.50¢/kWh sits right
+  on the IPL 2024–2025 average — the model baseline is consistent.
+- Step-ups align with Alliant rate cases: +11.6% requested 2017 (first
+  since 2011), ~15% residential approved early 2020, ~5.9% residential
+  approved Sep 2024 (RPU-2023-0002, fixed charge $13 → $15.50).
+- Note: CPI averaged 3.11%/yr over the same decade, so Alliant rates
+  actually **fell ~0.8%/yr in real terms**. The old 3% escalation guess
+  was optimistic — the time-adjusted view grows savings more slowly.
+
+**Inflation:** CPI-U annual average 237.017 (2015) → 321.943 (2025),
++35.8%, about **3.1%/yr** (BLS via multiple CPI tables). Applied to the
+$15.50/mo fixed fee in both solar and no-solar baselines.
+
+**Discount rate: 6%/yr nominal (~2.8% real), deliberately
+conservative.** Above Treasuries/mortgage rates, below long-run equity
+returns — a household's realistic opportunity cost of cash. Year-n
+savings count as savings ÷ 1.06^n. Discounted payback is the first year
+cumulative discounted savings cover upfront (interpolated); NPV is 25-yr
+discounted savings minus upfront, in today's dollars.
 
 ## Takeaways
 
@@ -75,3 +115,28 @@ Source: [diagrams/payback-chart.mmd](diagrams/payback-chart.mmd).
    (cheap imports matter once exports are worthless).
 7. **Install cost dominates.** Turnkey 16–38y vs DIY 9–22y. Get the
    DIY-vs-pro decision and real quotes before trusting any payback.
+8. **Time-adjusted, turnkey never pays back at 6%.** Every turnkey
+   scenario shows >25y discounted payback and negative NPV (best: IO no
+   battery, −$2,486). The 16.3y simple payback is a nominal-dollars
+   illusion — at a conservative opportunity cost the money does better
+   elsewhere. DIY is the only path with positive present value, and only
+   up to ~28.6 kWh of bank (IO no battery: 10.8y disc., +$27,076 NPV).
+9. **History says 2.25%, not 3%.** Alliant's actual 10-yr escalation
+   trails the old guess, and trails inflation — rates fell in real
+   terms. If that persists, savings grow slower than the simple columns
+   assume, which is half of why the NPVs look worse.
+
+## Open items (known model gaps, not yet modeled)
+
+- **20-yr grandfathering cliff.** IO 1-to-1 rollover is locked for 20
+  years, but the model runs it for all 25. PRE-2027 IO rows should fall
+  back to ~6¢ VOS exports in years 21–25. Overstates IO nominal nets;
+  small NPV effect (heavily discounted that far out).
+- **Inverter replacement.** Hybrid inverters last ~10–15 years; a
+  ~$3–5k replacement around year 12 belongs in every scenario. Pushes
+  all paybacks out.
+- **Battery capacity fade.** The bank holds full capacity and a fixed
+  self-consumption share for 25 years. Minor under IO (battery earns
+  $0/yr there); trims VOS self-consumption savings somewhat.
+- **O&M.** No maintenance, monitoring, or repair costs modeled.
+- Panel degradation (0.5%/yr) IS modeled — see assumptions above.
